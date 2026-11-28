@@ -1,25 +1,62 @@
-"# Resume-maker" 
-Full-stack resume builder built with React, Vite, Node.js, Express, and MongoDB
+# Folio
 
-Implemented JWT-based authentication with httpOnly cookies and protected routes
+Folio is a full-stack resume builder with a React/Vite client and an Express/MongoDB API.
 
-Block-based resume editor with inline contentEditable fields and auto-save on blur
+The editor supports multiple education, experience, project, skill, and
+achievement entries, structured repeatable rows in custom sections, editable
+resume names, live accent-color customization, inline formatting with font and
+text-color options, a document-wide font selector with Google Fonts support and
+system fallbacks, links, border-drag section
+reordering, and print-to-PDF pagination. Six seeded templates offer distinct
+single- and two-column layouts; previews use instructional placeholder content.
+Narrative fields can be polished with Groq-powered AI.
 
-Supports multiple resume templates with live A4 page preview scaled via CSS transform
+## Project structure
 
-Features drag-free block reordering, block deletion, and dynamic block addition (Education, Projects, Skills)
+- `client/` — React application and Vite development server
+- `server/` — Express API, MongoDB models, and seed script
 
-Resume data persisted in MongoDB with Mongoose; full CRUD via REST API
+## Run locally
 
-Print-to-PDF export using browser's native print API with print-specific CSS
+Requirements: Node.js 20.19+ and MongoDB 6+.
 
-Skills block
+1. Configure the API:
 
-React, Vite, Node.js, Express.js, MongoDB, Mongoose
+   ```sh
+   cd server
+   cp .env.example .env
+   ```
 
-REST API design, JWT Authentication, bcrypt
+   Set `DB_URL` to a running MongoDB instance, replace `JWT_SECRET` with a
+   private random value, and set `GROQ_API_KEY` from your GroqCloud account.
+   `GROQ_MODEL` optionally selects the chat model (defaults to
+   `openai/gpt-oss-20b`).
+   Restart the API after changing `.env`.
 
-CSS3, Flexbox, Grid, contentEditable
+2. In a terminal, install and start the API:
 
-Git
-"# Resume_Maker" 
+   ```sh
+   cd server
+   npm install
+   npm run dev
+   ```
+
+3. In another terminal, install and start the client:
+
+   ```sh
+   cd client
+   npm install
+   npm run dev
+   ```
+
+4. Open <http://localhost:5171>. The Vite development server forwards `/api`
+   requests to the API on port 5000.
+
+To populate the initial templates, run `npm run seed` from `server/` after
+configuring MongoDB. For a production client build, run `npm run build` from
+`client/`.
+
+The API uses `PORT` (default `5000`), `FRONTEND_URL` (default
+`http://localhost:5171`), `DB_URL`, `JWT_SECRET`, `JWT_EXPIRES`,
+`COOKIE_EXPIRES`, `GROQ_API_KEY`, and optional `GROQ_MODEL`; see
+`server/.env.example`.
